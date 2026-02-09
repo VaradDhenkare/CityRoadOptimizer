@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Road Network Optimizer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>City Road Network Optimizer</h1>
+            <p>Optimize connections using Prim's Algorithm (MST)</p>
+        </header>
+
+        <main>
+            <section class="input-section">
+                <div class="form-group">
+                    <label for="numCities">Number of Cities (Nodes):</label>
+                    <input type="number" id="numCities" min="2" placeholder="e.g., 4" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="roadInput">Roads (Format: City1 City2 Distance):</label>
+                    <textarea id="roadInput" rows="5" placeholder="0 1 10&#10;0 2 6&#10;0 3 5&#10;1 3 15&#10;2 3 4" required></textarea>
+                    <small>Enter one road per line. Cities are 0-indexed.</small>
+                </div>
+
+                <button id="optimizeBtn">Optimize Road Network</button>
+            </section>
+
+            <section class="result-section" id="resultSection" style="display: none;">
+                <h2>Optimization Results</h2>
+                <div class="results-container">
+                    <div class="result-card">
+                        <h3>Total Minimum Cost</h3>
+                        <p id="totalCost" class="cost-value">0</p>
+                    </div>
+                    <div class="result-list">
+                        <h3>Selected Roads (edges)</h3>
+                        <ul id="mstEdgesList">
+                            <!-- Edges will be populated here -->
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 City Road Network Optimizer</p>
+        </footer>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
